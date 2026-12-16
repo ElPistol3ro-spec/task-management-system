@@ -31,16 +31,16 @@ def add_task(title, description, due_date):
 def mark_task_as_complete(index, tasks=tasks):
     if not isinstance(index, int) or isinstance(index, bool):
         raise ValueError("Task index must be an integer.")
-    if index < 0 or index >= len(tasks):
+    if index < 1 or index > len(tasks):
         raise IndexError("Invalid task index.")
 
-    tasks[index]["completed"] = True
+    tasks[index - 1]["completed"] = True
     print("Task marked as complete!")
 
 
 # Implement view_pending_tasks function
 def view_pending_tasks(tasks=tasks):
-    pending = [(i, task) for i, task in enumerate(tasks) if not task["completed"]]
+    pending = [(i, task) for i, task in enumerate(tasks, start=1) if not task["completed"]]
     if not pending:
         print("No pending tasks.")
         return
