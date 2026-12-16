@@ -1,19 +1,25 @@
 from datetime import datetime
 
 def validate_task_title(title):
-    if not isinstance(title, str) or not title.strip():
+    if not isinstance(title, str): 
+        raise ValueError("Task title cannot be empty.")
+    if len(title.strip()) == 0:
         raise ValueError("Task title cannot be empty.")
     
     return True
 
 def validate_task_description(description):
-    if not isinstance(description, str) or not description.strip():
+    if not isinstance(description, str):
+        raise ValueError("Task description cannot be empty.")
+    if len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty.")
     
     return True
 
 def validate_due_date(due_date):
     if not isinstance(due_date, str):
+        raise ValueError("Due date cannot be empty.")
+    if len(due_date.strip()) == 0:
         raise ValueError("Due date cannot be empty.")
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
